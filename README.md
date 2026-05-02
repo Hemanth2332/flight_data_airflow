@@ -1,9 +1,11 @@
 
+
+
 # Flight ETL Pipeline
 
 A real-time flight data pipeline built with **Apache Airflow 3.2**, **PostgreSQL**, and a **Streamlit** dashboard. The pipeline extracts live aircraft state vectors from the [OpenSky Network API](https://opensky-network.org/), transforms the data, and loads it into Postgres via an upsert strategy.
 
-<video src="output/screen_recording_1.mp4" controls alt="demo video"></video>
+Here is the [demo video](output/screen_recording_1.mp4) for you.
 
 ## Architecture
 
