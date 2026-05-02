@@ -69,7 +69,6 @@ def fetch_flights():
                on_ground, geo_altitude, ingested_at
         FROM aviation_data.flights
         ORDER BY ingested_at DESC
-        LIMIT 5000
     """
     try:
         return pd.read_sql(q, get_engine())
@@ -98,10 +97,10 @@ with st.sidebar:
 
 # Tabs
 
-st.title("✈️ Flight ETL Dashboard")
+st.title("Flight ETL Dashboard")
 
 tab_trigger, tab_overview, tab_country, tab_altitude, tab_speed, tab_map, tab_raw = st.tabs(
-    ["🚀 Trigger", "📊 Overview", "🌍 Countries", "📈 Altitude", "⚡ Speed", "🗺️ Map", "📋 Data"]
+    ["Trigger Pipeline", "Overview", "Countries", "Altitude", "Speed", "Map", "Data"]
 )
 
 with tab_trigger:
@@ -418,28 +417,7 @@ with tab_map:
         if map_df.empty:
             st.warning("No location data.")
         else:
-            color_by = st.selectbox("Color by", ["origin_country", "baro_altitude", "velocity", "on_ground"])
-
-            # Scatter map
-            fig = px.scatter_mapbox(
-                map_df, lat="latitude", lon="longitude",
-                color=color_by, hover_name="callsign",
-                hover_data=["origin_country", "baro_altitude", "velocity"],
-                zoom=1, height=650, opacity=0.6,
-            )
-            fig.update_layout(mapbox_style="carto-positron",
-                              margin=dict(t=0, b=0, l=0, r=0))
-            st.plotly_chart(fig, use_container_width=True)
-
-            st.divider()
-            st.subheader("Density Heatmap")
-            fig2 = px.density_mapbox(
-                map_df, lat="latitude", lon="longitude",
-                radius=6, zoom=1, height=500,
-            )
-            fig2.update_layout(mapbox_style="carto-positron",
-                               margin=dict(t=0, b=0, l=0, r=0))
-            st.plotly_chart(fig2, use_container_width=True)
+            st.map(map_df)
 
 
 with tab_raw:
