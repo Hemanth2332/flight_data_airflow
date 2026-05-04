@@ -103,8 +103,7 @@ This creates:
    - **AWS Secret Access Key:** `minio_password`
    - **Extra Fields json**: {"endpoint_url": "http://minio:9000"}
 
-## Note: 
-When you test the Minio connection, it will fail as it does not have a specific S3 endpoint that this connector talks with
+> **Note:** When you test the Minio connection, it will fail as it does not have a specific S3 endpoint that this connector talks with
 
 
 ### 5. Install Python dependencies (for the dashboard)
