@@ -3,7 +3,7 @@ CREATE SCHEMA IF NOT EXISTS aviation_data;
 
 -- 2. Create the flights table
 CREATE TABLE IF NOT EXISTS aviation_data.flights (
-    icao24            TEXT PRIMARY KEY,
+    icao24            TEXT,
     callsign          TEXT,
     origin_country    TEXT,
     time_position     DOUBLE PRECISION,
@@ -15,7 +15,6 @@ CREATE TABLE IF NOT EXISTS aviation_data.flights (
     velocity          DOUBLE PRECISION,
     heading           DOUBLE PRECISION,
     vertical_rate     DOUBLE PRECISION,
-    sensors           TEXT,
     geo_altitude      DOUBLE PRECISION,
     squawk            TEXT,
     spi               BOOLEAN,
@@ -25,7 +24,7 @@ CREATE TABLE IF NOT EXISTS aviation_data.flights (
 
 -- unique key constraint for idempotent
 ALTER TABLE aviation_data.flights
-ADD CONSTRAINT flights_icao24_unique UNIQUE (icao24);
+ADD CONSTRAINT flights_icao24_unique UNIQUE (icao24, last_contact);
 
 -- 3. Indexes for common dashboard queries
 CREATE INDEX IF NOT EXISTS idx_flights_country

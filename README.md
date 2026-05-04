@@ -28,29 +28,6 @@ OpenSky API ──► Airflow DAG ──► PostgreSQL ──► Streamlit Dashb
 - **Python 3.12+**
 - **uv** (Python package manager) — [install guide](https://docs.astral.sh/uv/getting-started/installation/)
 
-## Project Structure
-
-```
-.
-├── config/
-│   └── airflow.cfg            # Airflow configuration
-├── dags/
-│   └── flight_etl_dag.py      # Airflow DAG definition
-├── include/
-│   ├── extract/
-│   │   └── flight_extract.py  # OpenSky API extraction
-│   ├── transform/
-│   │   └── transform_data.py  # Data cleaning & Parquet output
-│   └── load/
-│       └── postgres_loader.py # Upsert into Postgres
-├── sql/
-│   └── init.sql               # Database schema setup
-├── docker-compose.yml          # Airflow + Postgres services
-├── streamlit_app.py            # Dashboard UI
-├── .env                        # Environment variables (not committed)
-└── README.md
-```
-
 ## Setup
 
 ### 1. Environment variables
@@ -67,7 +44,29 @@ POSTGRES_PASSWORD=airflow
 POSTGRES_DB=airflow
 POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
+
+MINIO_ROOT_USER=minio_user
+MINIO_ROOT_PASSWORD=minio_password
 ```
+
+To create get access key and secret key from minio
+
+1. get the bash terminal of minio container
+```bash
+docker exec -it airflow_docker-minio-1 /bin/bash
+```
+
+2. inside the container run the following command
+```bash
+mc alias set myminio http://localhost:9000 minio_user minio_password
+```
+
+3. generate access key and secret key
+
+```bash
+ mc admin accesskey create myminio/
+```
+
 
 ### 2. Start Airflow & Postgres
 
@@ -113,7 +112,7 @@ Open the Airflow UI at [http://localhost:8080](http://localhost:8080) (user: `ai
 ### 5. Install Python dependencies (for the dashboard)
 
 ```bash
-uv add streamlit pandas plotly sqlalchemy psycopg2-binary requests
+uv sync
 ```
 
 ### 6. Run the Streamlit dashboard
@@ -130,21 +129,20 @@ The dashboard opens at [http://localhost:8501](http://localhost:8501).
 
 You can trigger the DAG from:
 
-- **Streamlit UI** — click the "🚀 Trigger DAG Run" button in the Trigger tab
+- **Streamlit UI** — click the "Trigger DAG Run" button in the Trigger tab
 - **Airflow UI** — unpause the `flight_etl_dag` and trigger manually
-- **API** — see the example in `test.ipynb`
 
 ### Dashboard tabs
 
 | Tab | What it shows |
 |-----|---------------|
-| 🚀 Trigger | Trigger the DAG and monitor task status in real time |
-| 📊 Overview | Key metrics, ground vs airborne pie chart, top countries, altitude & velocity histograms |
-| 🌍 Countries | Per-country flight count, avg altitude, avg velocity, airborne %, treemap |
-| 📈 Altitude | Baro vs geo scatter, altitude bands, vertical rate distribution, altitude box plots |
-| ⚡ Speed | Velocity histogram, heading wind rose, speed box plots, fastest flights, polar scatter |
-| 🗺️ Map | Interactive scatter map with color options, density heatmap |
-| 📋 Data | Searchable raw data table with CSV download |
+| Trigger | Trigger the DAG and monitor task status in real time |
+| Overview | Key metrics, ground vs airborne pie chart, top countries, altitude & velocity histograms |
+| Countries | Per-country flight count, avg altitude, avg velocity, airborne %, treemap |
+| Altitude | Baro vs geo scatter, altitude bands, vertical rate distribution, altitude box plots |
+| Speed | Velocity histogram, heading wind rose, speed box plots, fastest flights, polar scatter |
+| Map | Interactive scatter map with color options, density heatmap |
+| Data | Searchable raw data table with CSV download |
 
 ## SQL Reference
 
