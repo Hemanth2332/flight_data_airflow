@@ -10,7 +10,7 @@ from include.load.postgres_loader import upsert_flight_data
 default_args = {
     'owner': 'airflow',
     'retries': 5,
-    'retry_delay': timedelta(minutes=10) 
+    'retry_delay': timedelta(minutes=3) 
 }
 
 @dag(

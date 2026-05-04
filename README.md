@@ -51,24 +51,6 @@ MINIO_ROOT_USER=minio_user
 MINIO_ROOT_PASSWORD=minio_password
 ```
 
-To create get access key and secret key from minio
-
-1. get the bash terminal of minio container
-```bash
-docker exec -it airflow_docker-minio-1 /bin/bash
-```
-
-2. inside the container run the following command
-```bash
-mc alias set myminio http://localhost:9000 minio_user minio_password
-```
-
-3. generate access key and secret key
-
-```bash
- mc admin accesskey create myminio/
-```
-
 
 ### 2. Start Airflow & Postgres
 
@@ -97,9 +79,9 @@ This creates:
 - `aviation_data.flights` table with `icao24` as the primary key
 - Indexes on `origin_country` and `ingested_at`
 
-### 4. Create the Airflow Postgres connection
+### 4. Create the Airflow Postgres and Minio connection
 
-Open the Airflow UI at [http://localhost:8080](http://localhost:8080) (user: `airflow`, password: `airflow`), then:
+** For Postgres Connection**
 
 1. Go to **Admin → Connections**
 2. Add a new connection:
@@ -110,6 +92,17 @@ Open the Airflow UI at [http://localhost:8080](http://localhost:8080) (user: `ai
    - **Login:** `airflow`
    - **Password:** `airflow`
    - **Port:** `5432`
+
+** For Minio Connection**
+
+1. Go to **Admin → Connections**
+2. Add a new connection:
+   - **Connection Id:** `minio_s3_connection`
+   - **Connection Type:** Amazon Web Services
+   - **Aws Access key ID:** `minio_user`
+   - **AWS Secret Access Key:** `minio_password`
+   - **Extra Fields json**: {"endpoint_url": "http://minio:9000"}
+
 
 ### 5. Install Python dependencies (for the dashboard)
 
