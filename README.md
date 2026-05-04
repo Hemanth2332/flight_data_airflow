@@ -81,7 +81,7 @@ This creates:
 
 ### 4. Create the Airflow Postgres and Minio connection
 
-** For Postgres Connection**
+**For Postgres Connection**
 
 1. Go to **Admin → Connections**
 2. Add a new connection:
@@ -93,7 +93,7 @@ This creates:
    - **Password:** `airflow`
    - **Port:** `5432`
 
-** For Minio Connection**
+**For Minio Connection**
 
 1. Go to **Admin → Connections**
 2. Add a new connection:
